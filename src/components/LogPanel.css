@@ -1,0 +1,122 @@
+.log-panel {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 320px;
+}
+
+.log-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.log-panel__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.log-panel__clear {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--color-primary);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.log-panel__clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.log-panel__clear:not(:disabled):hover {
+  background: rgba(56, 189, 248, 0.25);
+  transform: translateY(-1px);
+}
+
+.log-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.log-panel__empty {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.log-panel__item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  gap: 6px;
+}
+
+.log-panel__item--success {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.log-panel__item--error {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.log-panel__item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.log-panel__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.log-panel__badge--info {
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+}
+
+.log-panel__badge--success {
+  background: rgba(52, 211, 153, 0.2);
+  color: #6ee7b7;
+}
+
+.log-panel__badge--error {
+  background: rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+}
+
+.log-panel__time {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.log-panel__message {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
