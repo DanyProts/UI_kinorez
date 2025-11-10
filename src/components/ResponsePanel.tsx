@@ -8,6 +8,7 @@ export interface ResponseDetails {
   endpointLabel: string;
   data?: unknown;
   filename?: string;
+  contentType?: string;
 }
 
 interface ResponsePanelProps {
@@ -49,6 +50,7 @@ export const ResponsePanel = ({
           <h3 className="response-panel__title">Ответ сервера</h3>
           <p className="response-panel__meta">
             {response.endpointLabel} · {new Date(response.receivedAt).toLocaleTimeString()}
+            {response.contentType ? ` · ${response.contentType}` : ''}
           </p>
         </div>
         <div className="response-panel__status">

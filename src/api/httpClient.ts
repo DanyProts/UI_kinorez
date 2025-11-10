@@ -17,6 +17,7 @@ export interface ApiResponse {
   data?: unknown;
   blob?: Blob;
   filename?: string;
+  contentType?: string;
 }
 
 const buildUrl = (baseUrl: string, path: string): string => {
@@ -80,6 +81,8 @@ export const executeRequest = async ({
       contentType.includes('application/json') || contentType.includes('+json');
     const shouldTreatAsBinary = endpoint.binaryResponse && !isJson;
 
+    const contentTypeHeader = response.headers.get('content-type') ?? undefined;
+
     if (shouldTreatAsBinary) {
       const blob = await response.blob();
       return {
@@ -88,7 +91,8 @@ export const executeRequest = async ({
         statusText: response.statusText,
         headers: response.headers,
         blob,
-        filename: extractFilename(response.headers)
+        filename: extractFilename(response.headers),
+        contentType: contentTypeHeader
       };
     }
 
@@ -100,7 +104,8 @@ export const executeRequest = async ({
         status: response.status,
         statusText: response.statusText,
         headers: response.headers,
-        data
+        data,
+        contentType: contentTypeHeader
       };
     }
 
@@ -111,7 +116,8 @@ export const executeRequest = async ({
       statusText: response.statusText,
       headers: response.headers,
       blob,
-      filename: extractFilename(response.headers)
+      filename: extractFilename(response.headers),
+      contentType: contentTypeHeader
     };
   } catch (error) {
     if ((error as Error).name === 'AbortError') {

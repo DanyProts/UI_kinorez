@@ -27,6 +27,33 @@ const steps = [
 const getEnvValue = (key: string): string =>
   import.meta.env[key] ?? import.meta.env[`VITE_${key}`] ?? '';
 
+const getExtensionFromContentType = (contentType?: string): string => {
+  if (!contentType) {
+    return 'bin';
+  }
+
+  const lower = contentType.toLowerCase();
+
+  if (lower.includes('mp4')) {
+    return 'mp4';
+  }
+  if (lower.includes('webm')) {
+    return 'webm';
+  }
+  if (lower.includes('mkv')) {
+    return 'mkv';
+  }
+  if (lower.includes('zip')) {
+    return 'zip';
+  }
+  if (lower.includes('json')) {
+    return 'json';
+  }
+
+  const parts = lower.split('/').pop()?.split(';')[0];
+  return parts && parts.trim().length ? parts.trim() : 'bin';
+};
+
 const makeLogEntry = (level: LogLevel, message: string): LogEntry => ({
   id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
   level,
@@ -128,6 +155,7 @@ const App = () => {
   const [binaryPayload, setBinaryPayload] = useState<{
     blob: Blob;
     filename?: string;
+    contentType?: string;
   }>();
 
   const selectedService = useMemo(
@@ -293,19 +321,21 @@ const App = () => {
         receivedAt: new Date().toISOString(),
         endpointLabel: `${selectedService.name} · ${selectedEndpoint.name}`,
         data: result.data,
-        filename: result.filename
+        filename: result.filename,
+        contentType: result.contentType
       };
 
       setResponse(details);
 
       if (result.blob) {
+        const suggestedExtension = getExtensionFromContentType(result.contentType);
+        const fallbackFilename = `${selectedEndpoint.id}-${new Date()
+          .toISOString()
+          .replace(/[:.]/g, '-')}.${suggestedExtension}`;
         setBinaryPayload({
           blob: result.blob,
-          filename:
-            result.filename ??
-            `${selectedEndpoint.id}-${new Date()
-              .toISOString()
-              .replace(/[:.]/g, '-')}.bin`
+          filename: result.filename ?? fallbackFilename,
+          contentType: result.contentType
         });
       }
     } catch (error) {
